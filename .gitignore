@@ -4,3 +4,4 @@
 *.sqlite-*
 .env
 .venv/
+eval_results.json

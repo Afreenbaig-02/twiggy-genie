@@ -17,3 +17,8 @@ Run `python -m unittest -v test_commerce`. Four local invariant tests passed on 
 Run python genie.py instead of server.py and open http://127.0.0.1:8000/. Set OPENAI_API_KEY in the server environment to enable model calls; optional OPENAI_BASE_URL and OPENAI_MODEL select the provider and model. Do not commit keys or use real profiles in this prototype.
 Genie streams replies and tool traces with a live cart. A synthetic signup, cart fetch and missing-key error path were checked locally. Model-backed conversations, multi-turn edits and guardrails have not yet been evaluated.
 For the limited MCP client smoke test, install the official Python MCP SDK 2.4.1 in a virtual environment and run python check_mcp_client.py with the local server on port 8000. This is not the required sample-intent evaluation.
+
+## Evaluation scaffold (not a reported benchmark)
+Run `python -m unittest -v`: 8 local commerce and Genie control-flow tests passed on Python 3.13. Genie tests stub the model and do not measure model quality.
+Run `python eval_genie.py --limit 25` to attempt the first 25 supplied intents in-process with an isolated temporary database. Set OPENAI_API_KEY and optionally OPENAI_BASE_URL and OPENAI_MODEL in the environment. Provider requests may incur charges; do not commit credentials or private traces.
+No live model eval was run here: the key was unavailable. The scaffold checks some safety and confirmation properties, counts tool events and latency, and saves traces. It does not exercise HTTP/MCP transport, judge all expectations, capture provider usage, or calculate reliable task success. Success and cost are null pending manual review and usage instrumentation. This does not satisfy M6.
