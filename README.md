@@ -8,3 +8,6 @@ The adapter lists search_restaurants, get_menu, add_to_cart, view_cart, preview_
 ## Safety and status
 The commerce layer checks diet, allergens and restaurant availability in cart/order paths. A preview stores an expiring, user-bound cart digest; placement checks and consumes it transactionally. Budget and high-value flags are checked during placement. Restaurant descriptions are not returned by search or menu. These controls need broader adversarial and concurrency testing.
 Smoke tests so far: Python compilation; a synthetic profile token, tools/list, and a filtered search over HTTP; one direct commerce add/preview/place/track/cancel path. These are not the required 25-intent agent evals and no success, latency or cost figures are claimed. The app is not hardened for public deployment.
+
+## Unit tests
+Run `python -m unittest -v test_commerce`. Four local invariant tests passed on Python 3.13 (confirmation binding, expiry and changed carts; isolation; diet/allergen and closed-restaurant guards; high-value reconfirmation). These are not the sample-intent agent evals.

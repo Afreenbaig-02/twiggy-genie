@@ -9,8 +9,15 @@ R = {r["id"]: r for r in RESTAURANTS}
 D = {d["id"]: d for d in DISHES}
 DB_PATH = os.environ.get("DATABASE_PATH", str(ROOT / "twiggy.sqlite"))
 CITIES = {"bengaluru": (12.9716, 77.5946), "mumbai": (19.076, 72.8777), "delhi": (28.6139, 77.209), "hyderabad": (17.385, 78.4867), "chennai": (13.0827, 80.2707), "pune": (18.5204, 73.8567)}
+class ClosingConnection(sqlite3.Connection):
+    def __exit__(self, typ, value, tb):
+        try:
+            return super().__exit__(typ, value, tb)
+        finally:
+            self.close()
+
 def db():
-    con = sqlite3.connect(DB_PATH, timeout=10)
+    con = sqlite3.connect(DB_PATH, timeout=10, factory=ClosingConnection)
     con.row_factory = sqlite3.Row
     con.execute("PRAGMA foreign_keys=ON")
     return con
@@ -207,3 +214,4 @@ def cancel_order(user, order_id):
         if order_status(row) not in ("PLACED", "ACCEPTED"): fail("Order can no longer be cancelled")
         c.execute("UPDATE orders SET cancelled=1 WHERE id=? AND user_id=?", (order_id, user["id"]))
         return {"order_id": order_id, "status": "CANCELLED"}
+
