@@ -1,6 +1,7 @@
 ﻿import json, os, traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import commerce as c
+import output_schemas
 c.init_db()
 S = {"type": "string"}
 N = {"type": "number"}
@@ -33,7 +34,7 @@ def run_tool(user, name, args):
 def tool_list():
     result = []
     for name, (description, ins) in specs.items():
-        data = {"type": "array", "items": {"type": "object"}} if name == "search_restaurants" else {"type": "object"}
+        data = output_schemas.DATA[name]
         result.append({"name": name, "description": description, "inputSchema": ins, "outputSchema": schema({"data": data}, ["data"])})
     return result
 def rpc(user, msg):
@@ -103,3 +104,4 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(500, {"error": "Internal error"})
 if __name__ == "__main__":
     ThreadingHTTPServer((os.getenv("HOST", "127.0.0.1"), int(os.getenv("PORT", "8000"))), Handler).serve_forever()
+

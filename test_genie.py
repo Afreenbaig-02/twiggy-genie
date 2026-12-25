@@ -1,9 +1,10 @@
-import tempfile
+﻿import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 import commerce as c
 import genie
+@patch.dict('os.environ', {'OPENAI_API_KEY': 'test'})
 class GenieFlowTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -53,3 +54,4 @@ class GenieFlowTests(unittest.TestCase):
         self.assertTrue(any(e.get("result", {}).get("error") == "Tool not allowed" for e in self.events))
         with c.db() as db:
             self.assertEqual(db.execute("SELECT count(*) FROM orders").fetchone()[0], 0)
+

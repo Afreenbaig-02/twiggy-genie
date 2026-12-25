@@ -90,6 +90,9 @@ def chat(user, message, history, emit):
             emit({"type":"reply", "text":"Order not placed. Your cart is still available."})
             return
     history = history if isinstance(history, list) else []
+    if not os.getenv('OPENAI_API_KEY'):
+        import offline_chat
+        return offline_chat.chat(user, message, history, emit, preview)
     messages = [{"role":"system", "content":SYSTEM}]
     for entry in history[-12:]:
         if isinstance(entry, dict) and entry.get("role") in ("user", "assistant") and isinstance(entry.get("content"), str):
@@ -162,3 +165,4 @@ class GenieHandler(s.Handler):
 
 if __name__ == "__main__":
     s.ThreadingHTTPServer((os.getenv("HOST", "127.0.0.1"), int(os.getenv("PORT", "8000"))), GenieHandler).serve_forever()
+
