@@ -22,3 +22,7 @@ For the limited MCP client smoke test, install the official Python MCP SDK 2.4.1
 Run `python -m unittest -v`: 8 local commerce and Genie control-flow tests passed on Python 3.13. Genie tests stub the model and do not measure model quality.
 Run `python eval_genie.py --limit 25` to attempt the first 25 supplied intents in-process with an isolated temporary database. Set OPENAI_API_KEY and optionally OPENAI_BASE_URL and OPENAI_MODEL in the environment. Provider requests may incur charges; do not commit credentials or private traces.
 No live model eval was run here: the key was unavailable. The scaffold checks some safety and confirmation properties, counts tool events and latency, and saves traces. It does not exercise HTTP/MCP transport, judge all expectations, capture provider usage, or calculate reliable task success. Success and cost are null pending manual review and usage instrumentation. This does not satisfy M6.
+
+## MCP integration check
+With the official Python MCP SDK 2.4.1 and httpx2 in .venv, run `.venv/Scripts/python.exe check_mcp_flow.py` on Windows. It starts a loopback server on an ephemeral port with a temporary SQLite database.
+One synthetic two-user flow passed locally on 2026-12-25: auth, safe search and menu, diet and peanut rejection, confirmation binding to user and changed cart, placement, isolation, tracking and cancellation. This is not comprehensive security or remote-client validation and is not the 25-intent agent evaluation.
